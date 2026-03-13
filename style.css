@@ -1,0 +1,126 @@
+/* Custom CSS augmenting Tailwind with the new palette */
+
+.glass-panel {
+    background: rgba(28, 26, 27, 0.6);
+    /* Using #1c1a1b with transparency */
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.skill-tag {
+    @apply px-4 py-2 text-xs font-mono rounded-lg border transition-all duration-300 cursor-default inline-block uppercase tracking-wider;
+    background: rgba(250, 169, 160, 0.05);
+    /* primary tint */
+    border-color: rgba(250, 169, 160, 0.2);
+    color: #e3e2e4;
+}
+
+.skill-tag:hover {
+    background: rgba(250, 169, 160, 0.15);
+    border-color: #faa9a0;
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+.hover-underline-animation::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    transform: scaleX(0);
+    height: 1px;
+    bottom: 0;
+    left: 0;
+    background: #faa9a0;
+    /* primary color */
+    transform-origin: bottom right;
+    transition: transform 0.4s cubic-bezier(0.86, 0, 0.07, 1);
+}
+
+.hover-underline-animation:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+/* Custom Scrollbar using the new palette */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #1c1a1b;
+    border-radius: 10px;
+    border: 1px solid rgba(250, 169, 160, 0.1);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #faa9a0;
+}
+
+/* Reveal states */
+.reveal-up,
+.reveal-left,
+.reveal-right {
+    opacity: 0;
+    filter: blur(5px);
+    transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal-up {
+    transform: translateY(30px);
+}
+
+.reveal-left {
+    transform: translateX(-30px);
+}
+
+.reveal-right {
+    transform: translateX(30px);
+}
+
+.active.reveal-up,
+.active.reveal-left,
+.active.reveal-right {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate(0);
+}
+
+/* Wave Banner Animation */
+.wave-banner {
+    position: relative;
+    height: 60px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #faa9a0 0%, #fedeaa 100%);
+    border-radius: 30px;
+    margin: 2rem 0;
+}
+
+.wave-text {
+    display: flex;
+    white-space: nowrap;
+    animation: scroll-left 25s linear infinite;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #000000;
+    align-items: center;
+    height: 100%;
+    font-family: 'Space Mono', monospace;
+}
+
+@keyframes scroll-left {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.wave-text span {
+    padding: 0 30px;
+}
